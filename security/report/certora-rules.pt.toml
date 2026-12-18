@@ -1,0 +1,11 @@
+# Texto em português de cada regra da Certora, para o relatório de segurança (`sec report`). A chave da tabela é o
+# nome do .conf; a de cada linha, o nome da regra. O texto em inglês vem do comentário /// acima da regra, na spec: ao
+# mudar uma regra, atualize os dois.
+
+[Vault]
+_header = "Propriedades do adaptador Vault, verificadas no contrato de implementação. A resposta do registro de compliance e a do AccessManager são livres, então cada regra vale para qualquer lista de contas e qualquer configuração de papéis. As regras de negócio puras são provadas no core pelo Halmos."
+depositCreditsCallerAndTotal = "Um depósito só acontece para conta permitida, com o cofre aberto, sem pausa e dentro do limite, e credita exatamente quem deposita e o total."
+withdrawDebitsCallerAndTotal = "Um saque debita exatamente quem saca e o total."
+onlyTheCallersBalanceMoves = "Nenhuma chamada muda o saldo de outra conta que não a de quem chama."
+lifecycleNeverGoesBack = "O ciclo de vida do cofre nunca anda para trás, qualquer que seja a função chamada."
+closedMeansEmpty = "Um cofre fechado não guarda nenhum depósito."

@@ -1,0 +1,45 @@
+name: Entrega
+description: Uma mudança pequena, com regras e critérios de aceite, pronta para uma pessoa ou um agente implementar
+body:
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: Objetivo
+      description: O que passa a ser possível e para quem.
+    validations:
+      required: true
+  - type: textarea
+    id: regras
+    attributes:
+      label: Regras de negócio
+      description: Uma por linha, com os limites exatos (inclusive ou exclusive) e o erro esperado.
+    validations:
+      required: true
+  - type: textarea
+    id: papeis
+    attributes:
+      label: Quem pode chamar
+      description: Papéis e permissões de cada ação.
+    validations:
+      required: true
+  - type: textarea
+    id: invariantes
+    attributes:
+      label: Invariantes
+      description: O que precisa ser verdade sempre, em qualquer sequência de chamadas.
+    validations:
+      required: true
+  - type: textarea
+    id: aceite
+    attributes:
+      label: Critérios de aceite
+      description: Verificáveis por teste, com os caminhos negados.
+      value: |
+        - [ ]
+        - [ ] CI verde
+    validations:
+      required: true
+  - type: textarea
+    id: fora
+    attributes:
+      label: Fora do escopo

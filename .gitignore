@@ -1,0 +1,23 @@
+# Foundry
+out/
+cache/
+broadcast/*/31337/
+
+# Environment (RPCs, keys): never in Git
+.env
+.env.*
+!.env.example
+
+# solidity-security-toolbox (sec) outputs and tool caches
+.sec/
+crytic-export/
+.wake/
+wake-detections.sarif
+emv-*/
+.certora_internal/
+.medusa-artifact-hash
+slither_results.json
+corpus/
+
+.DS_Store
+__pycache__/

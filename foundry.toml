@@ -1,0 +1,58 @@
+# Foundry project of the hexagonal Solidity template. Before the first contract of a new project, confirm the compiler
+# against the Solidity bug list (docs/bugs.json) and set evm_version to the EVM of the target network.
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+cache_path = "cache"
+libs = ["lib"]
+solc_version = "0.8.39"
+# Must equal the hard fork of the target network (check its genesis): bytecode for a newer EVM fails on an older one.
+evm_version = "osaka"
+optimizer = true
+optimizer_runs = 200
+via_ir = false
+bytecode_hash = "none"
+cbor_metadata = true
+fs_permissions = [{ access = "read", path = "./out" }]
+# Off: with dynamic test linking, forge rewrites test files and their build-info no longer matches the files on disk,
+# which breaks Slither and Echidna source maps.
+dynamic_test_linking = false
+# Echidna and Medusa harnesses re-export the invariant suite Foundry already runs (`sec echidna`, `sec medusa`).
+no_match_path = "test/{echidna,medusa}/*"
+
+[profile.default.fuzz]
+runs = 256
+seed = "0x1"
+
+[profile.default.invariant]
+runs = 64
+depth = 32
+fail_on_revert = false
+
+[profile.ci.fuzz]
+runs = 1000
+
+[profile.ci.invariant]
+runs = 256
+depth = 64
+
+[profile.deep.fuzz]
+runs = 20000
+
+[profile.deep.invariant]
+runs = 1000
+depth = 128
+
+[fmt]
+line_length = 120
+tab_width = 4
+bracket_spacing = false
+int_types = "long"
+quote_style = "double"
+number_underscore = "thousands"
+sort_imports = true
+
+[lint]
+severity = ["high", "med", "low"]

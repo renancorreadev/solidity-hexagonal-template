@@ -1,0 +1,9 @@
+# Echidna settings shared by every campaign; the length (testLimit) comes from the sec profile (security.toml).
+testMode: foundry
+# Compile test/ too: the adapters live there.
+cryticArgs: ["--foundry-compile-all"]
+seqLen: 100
+shrinkLimit: 5000
+workers: 4
+# Same start in every run, so a failure in CI reproduces locally with the same profile.
+seed: 1

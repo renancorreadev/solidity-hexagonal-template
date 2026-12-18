@@ -1,0 +1,24 @@
+# Extensive security run (profile release: long fuzzing campaigns, every Halmos property and every Certora rule) for
+# each version tag, and on demand. The HTML report (artifact security-report-release) goes with the release.
+name: security-release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  security:
+    name: seguranca (release)
+    uses: renancorreadev/solidity-security-toolbox/.github/workflows/sec.yml@8b0e88f51cfeb66b4afae678d8941694310e8a5e
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    with:
+      image: ghcr.io/renancorreadev/solidity-security-toolbox@sha256:63866be84c4ff2b217eaf02493bd7c7e7d7fe106c1e873f453c6bbc7dc136ca3
+      profile: release
+      timeout-minutes: 120

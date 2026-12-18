@@ -1,0 +1,39 @@
+# Security pipeline, read by `sec` (solidity-security-toolbox). Without a key, sec discovers the work itself; this file
+# only sets what differs. pr: every pull request and push to main, minutes. release: before a release, up to ~1 h per
+# tool (the tools run in parallel jobs).
+
+[slither]
+# slither.config.json holds the filters; anything low or above fails.
+fail_on = "low"
+
+[foundry.release]
+fuzz_runs = 20000
+invariant_runs = 1000
+invariant_depth = 128
+
+[echidna]
+dir = "test/echidna"
+config = "test/echidna/echidna.yaml"
+[echidna.pr]
+test_limit = 20000
+[echidna.release]
+test_limit = 500000
+
+[medusa.pr]
+test_limit = 100000
+timeout = 300
+
+[halmos]
+match_contract = "Symbolic"
+
+[certora]
+# In pull requests, only these rules per configuration file; a release proves every rule.
+[certora.pr_rules]
+Vault = ["depositCreditsCallerAndTotal", "onlyTheCallersBalanceMoves", "closedMeansEmpty"]
+
+[report]
+title = "Relatório de segurança dos smart contracts"
+project = "solidity-hexagonal-template"
+language = "pt"
+# theme = "security/report/theme.toml"           # colors, fonts and logo of the organization (see the toolbox README)
+translations_pt = "security/report/certora-rules.pt.toml"

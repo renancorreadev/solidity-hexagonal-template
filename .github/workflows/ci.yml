@@ -1,0 +1,73 @@
+# CI of the contracts. Three gates on every pull request and every push to main:
+# - pr-title: Conventional Commits in the pull request title (the squash commit uses it; versions come from it);
+# - quality: fmt, lint, build, tests and coverage with Foundry;
+# - seguranca: Slither, Wake, Foundry fuzz and invariants, Echidna, Medusa, Halmos and the Certora Prover, one job per
+#   tool inside the solidity-security-toolbox image (profile pr), plus the HTML report (artifact security-report-pr).
+# The reusable workflow is pinned by commit and the image by digest: updating the tools is a reviewed bump of both.
+# Job names are part of the required checks of main: rename them only together with the branch protection.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pr-title:
+    name: titulo do PR
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: conventional commits
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|docs|test|refactor|perf|build|ci|chore|revert)(\([a-z0-9-]+\))?!?: .+'
+          if ! printf '%s' "$TITLE" | grep -Eq "$pattern"; then
+            echo "::error::Title must follow Conventional Commits, e.g. 'feat(vault): deposit limit per account'"
+            exit 1
+          fi
+
+  quality:
+    name: foundry (fmt, lint, build, test, coverage)
+    runs-on: ubuntu-24.04
+    env:
+      FOUNDRY_PROFILE: ci
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
+        with:
+          version: v1.10.1
+      - name: forge fmt
+        run: forge fmt --check
+      - name: forge lint
+        run: forge lint --deny warnings
+      - name: forge build
+        run: forge build --sizes
+      - name: forge test
+        run: forge test
+      - name: forge coverage
+        run: |
+          forge coverage --report summary --no-match-coverage "(test|script)/" | tee coverage.txt
+          { echo "### Cobertura"; echo; echo '```'; tail -n +3 coverage.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  security:
+    name: seguranca
+    uses: renancorreadev/solidity-security-toolbox/.github/workflows/sec.yml@8b0e88f51cfeb66b4afae678d8941694310e8a5e
+    permissions:
+      contents: read
+      security-events: write # Slither and Wake findings in the Security tab
+      actions: read
+    with:
+      image: ghcr.io/renancorreadev/solidity-security-toolbox@sha256:63866be84c4ff2b217eaf02493bd7c7e7d7fe106c1e873f453c6bbc7dc136ca3
+      profile: pr
