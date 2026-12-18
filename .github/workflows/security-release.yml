@@ -13,7 +13,7 @@ permissions:
 jobs:
   security:
     name: seguranca (release)
-    uses: renancorreadev/solidity-security-toolbox/.github/workflows/sec.yml@8b0e88f51cfeb66b4afae678d8941694310e8a5e
+    uses: renancorreadev/solidity-security-toolbox/.github/workflows/sec.yml@63e9e8a6e9adbfbb21b89b410601fb0429145833
     permissions:
       contents: read
       security-events: write
